@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Categories - TechRental</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f9; }
+        header { background: #1e3a5f; color: white; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; }
+        nav a { color: white; margin-left: 1.5rem; text-decoration: none; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+        h1 { color: #1e3a5f; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #1e3a5f; color: white; }
+        .btn { background: #2563eb; color: white; padding: 0.6rem 1.2rem; border-radius: 6px; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">TechRental</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/equipment">Equipment</a>
+        <a href="/categories">Categories</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h1>Categories</h1>
+        <a href="/categories/new" class="btn">+ Add Category</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cat : ${categories}">
+            <td th:text="${cat.id}"></td>
+            <td th:text="${cat.name}"></td>
+            <td th:text="${cat.description}"></td>
+            <td>
+                <a th:href="@{/categories/edit/{id}(id=${cat.id})}">Edit</a> |
+                <a th:href="@{/categories/delete/{id}(id=${cat.id})}"
+                   onclick="return confirm('Delete this category?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

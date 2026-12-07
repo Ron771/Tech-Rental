@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment - TechRental</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+            color: #1a1a1a;
+        }
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; }
+        nav a {
+            color: white;
+            margin-left: 1.5rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        h1 {
+            color: #1e3a5f;
+            margin-bottom: 1.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #1e3a5f;
+            color: white;
+        }
+        tr:hover {
+            background: #f8fafc;
+        }
+        .available {
+            color: #16a34a;
+            font-weight: 600;
+        }
+        .unavailable {
+            color: #dc2626;
+            font-weight: 600;
+        }
+        .empty {
+            text-align: center;
+            padding: 3rem;
+            color: #667;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">TechRental</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/equipment">Equipment</a>
+        <a href="/login">Login</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h1>Equipment</h1>
+        <a href="/equipment/new" class="btn" style="background:#2563eb; color:white; padding:0.6rem 1.2rem; border-radius:6px; text-decoration:none;">
+            + Add New Equipment
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(equipmentList)}" class="empty">
+        <p>No equipment available yet.</p>
+    </div>
+
+    <table th:if="${not #lists.isEmpty(equipmentList)}">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Daily Rate</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${equipmentList}">
+            <td th:text="${item.name}">Name</td>
+            <td th:text="${item.brand}">Brand</td>
+            <td th:text="${item.model}">Model</td>
+            <td th:text="${'€' + item.dailyRate}">Rate</td>
+            <td>
+                <span th:if="${item.available}" class="available">Available</span>
+                <span th:unless="${item.available}" class="unavailable">Rented</span>
+            </td>
+            <td>
+                <a th:href="@{/equipment/edit/{id}(id=${item.id})}" style="margin-right:10px;">Edit</a>
+                <a th:href="@{/equipment/delete/{id}(id=${item.id})}"
+                   onclick="return confirm('Are you sure you want to delete this item?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
