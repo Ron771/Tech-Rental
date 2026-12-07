@@ -53,3 +53,5 @@ public class Category {
         this.description = description;
     }
 }
+
+//addition notes: Added Validation
