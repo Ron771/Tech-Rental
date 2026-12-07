@@ -111,3 +111,5 @@ public class DataLoader implements CommandLineRunner {
         }
     }
 }
+
+// final Security configs & access control were addded
